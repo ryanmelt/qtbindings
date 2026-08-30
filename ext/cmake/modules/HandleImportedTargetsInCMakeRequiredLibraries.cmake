@@ -1,6 +1,6 @@
 
-# This is a helper function used by CheckCXXSourceRuns.cmake and 
-# CheckCXXSourceCompiles.cmake. Actually it should be used by all macros which 
+# This is a helper function used by CheckCXXSourceRuns.cmake and
+# CheckCXXSourceCompiles.cmake. Actually it should be used by all macros which
 # use TRY_COMPILE() or TRY_RUN().
 # It takes the CMAKE_REQUIRED_LIBRARY variable and searches it for imported
 # (library) targets. Since the project created by TRY_COMPILE() (and TRY_RUN())
@@ -58,7 +58,7 @@ FUNCTION(HANDLE_IMPORTED_TARGETS_IN_CMAKE_REQUIRED_LIBRARIES _RESULT)
 #                   MESSAGE(STATUS "Appending link interface lib ${_currentLinkInterfaceLib}")
                   IF(_currentLinkInterfaceLib)
                      LIST(APPEND _CCSR_NEW_REQ_LIBS ${_currentLinkInterfaceLib} )
-                  ENDIF(_currentLinkInterfaceLib) 
+                  ENDIF(_currentLinkInterfaceLib)
                ENDFOREACH(_currentLinkInterfaceLib ${_linkInterfaceLibs})
             ENDIF(_linkInterfaceLibs)
          ELSE(_importedConfigs)
