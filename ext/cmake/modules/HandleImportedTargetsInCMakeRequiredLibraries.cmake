@@ -1,6 +1,6 @@
 
-# This is a helper function used by CheckCXXSourceRuns.cmake and 
-# CheckCXXSourceCompiles.cmake. Actually it should be used by all macros which 
+# This is a helper function used by CheckCXXSourceRuns.cmake and
+# CheckCXXSourceCompiles.cmake. Actually it should be used by all macros which
 # use TRY_COMPILE() or TRY_RUN().
 # It takes the CMAKE_REQUIRED_LIBRARY variable and searches it for imported
 # (library) targets. Since the project created by TRY_COMPILE() (and TRY_RUN())
@@ -27,7 +27,11 @@ FUNCTION(HANDLE_IMPORTED_TARGETS_IN_CMAKE_REQUIRED_LIBRARIES _RESULT)
       SET(_CCSR_NEW_REQ_LIBS )
       SET(_CHECK_FOR_IMPORTED_TARGETS FALSE)
       FOREACH(_CURRENT_LIB ${_CCSR_REQ_LIBS})
-         GET_TARGET_PROPERTY(_importedConfigs ${_CURRENT_LIB} IMPORTED_CONFIGURATIONS)
+         IF(TARGET ${_CURRENT_LIB})
+            GET_TARGET_PROPERTY(_importedConfigs ${_CURRENT_LIB} IMPORTED_CONFIGURATIONS)
+         ELSE()
+            set(_importedConfigs "")
+         ENDIF()
          IF (_importedConfigs)
             # Ok, so this is an imported target.
             # First we get the imported configurations.
@@ -54,7 +58,7 @@ FUNCTION(HANDLE_IMPORTED_TARGETS_IN_CMAKE_REQUIRED_LIBRARIES _RESULT)
 #                   MESSAGE(STATUS "Appending link interface lib ${_currentLinkInterfaceLib}")
                   IF(_currentLinkInterfaceLib)
                      LIST(APPEND _CCSR_NEW_REQ_LIBS ${_currentLinkInterfaceLib} )
-                  ENDIF(_currentLinkInterfaceLib) 
+                  ENDIF(_currentLinkInterfaceLib)
                ENDFOREACH(_currentLinkInterfaceLib ${_linkInterfaceLibs})
             ENDIF(_linkInterfaceLibs)
          ELSE(_importedConfigs)
@@ -71,7 +75,11 @@ FUNCTION(HANDLE_IMPORTED_TARGETS_IN_CMAKE_REQUIRED_LIBRARIES _RESULT)
    # all remaining imported target names (there shouldn't be any left anyway).
    SET(_CCSR_NEW_REQ_LIBS )
    FOREACH(_CURRENT_LIB ${_CCSR_REQ_LIBS})
-      GET_TARGET_PROPERTY(_importedConfigs ${_CURRENT_LIB} IMPORTED_CONFIGURATIONS)
+      IF(TARGET ${_CURRENT_LIB})
+         GET_TARGET_PROPERTY(_importedConfigs ${_CURRENT_LIB} IMPORTED_CONFIGURATIONS)
+      ELSE()
+         SET(_importedConfigs "")
+      ENDIF()
       IF (NOT _importedConfigs)
          LIST(APPEND _CCSR_NEW_REQ_LIBS ${_CURRENT_LIB} )
 #             MESSAGE(STATUS "final: appending ${_CURRENT_LIB}")
